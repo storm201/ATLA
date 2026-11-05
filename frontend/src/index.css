@@ -1,0 +1,312 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ATLA — Executive Light Design System
+   Default: Light ("Paper Canvas"). Toggle to dark via .dark.
+   ============================================================ */
+
+/* ── LIGHT (default) ─────────────────────────────────────── */
+:root,
+.light {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --bg:        #F8FAFC;   /* slate-50 — paper canvas, no eye strain */
+  --surface:   #FFFFFF;   /* pure white — cards pop off the background */
+  --surface-2: #F1F5F9;   /* slate-100 — subtle inset, input fields */
+
+  /* Borders — thin & whisper-light */
+  --line:      #E2E8F0;   /* slate-200 */
+
+  /* Text */
+  --text:      #1E293B;   /* slate-800 — deep charcoal, not black */
+  --text-muted:#64748B;   /* slate-500 — secondary labels */
+
+  --tint: 15, 23, 42;        /* dark-on-light (slate-900 decomposed) */
+  --tint-strong: 15, 23, 42;
+
+  --scroll-thumb:       rgba(15, 23, 42, 0.12);
+  --scroll-thumb-hover: rgba(15, 23, 42, 0.22);
+  --skeleton-base:      rgba(15, 23, 42, 0.06);
+  --skeleton-sheen:     rgba(15, 23, 42, 0.09);
+
+  /* Shadows — soft, layered, no heavy black */
+  --shadow-soft:  0 1px 2px rgba(15, 23, 42, 0.04),
+                  0 4px 6px -1px rgba(15, 23, 42, 0.07);
+  --shadow-float: 0 4px 6px -1px rgba(15, 23, 42, 0.08),
+                  0 10px 24px -6px rgba(15, 23, 42, 0.12),
+                  0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --shadow-card:  0 4px 6px -1px rgba(0, 0, 0, 0.06),
+                  0 2px 4px -2px rgba(0, 0, 0, 0.04);
+
+  /* Ambient page gradient — very subtle indigo warmth */
+  --app-bg:
+    radial-gradient(900px 500px at 10% -5%,  rgba(79, 70, 229, 0.06),  transparent 60%),
+    radial-gradient(700px 400px at 90%  5%,  rgba(13, 148, 136, 0.05), transparent 55%),
+    radial-gradient(600px 400px at 50% 105%, rgba(79, 70, 229, 0.04),  transparent 60%),
+    #F8FAFC;
+}
+
+/* ── DARK ────────────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+
+  --bg:        #0a0f1a;   /* Unified dark background */
+  --surface:   rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --line:      rgba(255, 255, 255, 0.09);
+  --text:      #F1F5F9;   /* slate-100 */
+  --text-muted:#94A3B8;   /* slate-400 */
+
+  --tint: 241, 245, 249;  /* light-on-dark */
+  --tint-strong: 0, 0, 0;
+
+  --scroll-thumb:       rgba(255, 255, 255, 0.08);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.16);
+  --skeleton-base:      rgba(255, 255, 255, 0.05);
+  --skeleton-sheen:     rgba(255, 255, 255, 0.08);
+
+  --shadow-soft:  0 1px 0 rgba(255, 255, 255, 0.04) inset,
+                  0 20px 50px -20px rgba(0, 0, 0, 0.8);
+  --shadow-float: 0 30px 80px -30px rgba(0, 0, 0, 0.9),
+                  0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --shadow-card:  0 4px 6px -1px rgba(0, 0, 0, 0.4),
+                  0 2px 4px -2px rgba(0, 0, 0, 0.3);
+
+  --app-bg: radial-gradient(circle at center, #1a2a3a 0%, #0a0f1a 100%);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'ss01', 'cv11';
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Serif display font for country names / hero headings */
+.font-serif-display {
+  font-family: 'DM Serif Display', Georgia, serif;
+}
+
+/* Page ambient glow */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--app-bg);
+  transition: background 0.3s ease;
+}
+
+/* ── Design System Components ─────────────────────────────── */
+@layer components {
+  /* Card — pure white in light, glass in dark */
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    @apply backdrop-blur-xl;
+  }
+  .glass-strong {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    @apply backdrop-blur-2xl;
+  }
+
+  /* Floating card — the primary card primitive */
+  .floating {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+    @apply rounded-3xl;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .floating:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 8px 20px -4px rgba(79, 70, 229, 0.12),
+      0 4px 8px -2px rgba(0, 0, 0, 0.06);
+    border-color: rgba(79, 70, 229, 0.2);
+  }
+
+  /* Pill badge */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text-muted);
+  }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply outline-none ring-1 ring-transparent transition focus-visible:ring-primary/60;
+  }
+}
+
+/* ── Theme-aware colour remapping ─────────────────────────── */
+/* All white/* utilities are remapped through --tint so they read correctly
+   in both themes without touching every component. */
+.text-white          { color: rgb(var(--tint)) !important; }
+.text-white\/85      { color: rgba(var(--tint), 0.85) !important; }
+.text-white\/80      { color: rgba(var(--tint), 0.80) !important; }
+.text-white\/70      { color: rgba(var(--tint), 0.70) !important; }
+.text-white\/60      { color: rgba(var(--tint), 0.60) !important; }
+.text-white\/50      { color: rgba(var(--tint), 0.50) !important; }
+.text-white\/40      { color: rgba(var(--tint), 0.42) !important; }
+.text-white\/35      { color: rgba(var(--tint), 0.38) !important; }
+.text-white\/30      { color: rgba(var(--tint), 0.32) !important; }
+.text-white\/20      { color: rgba(var(--tint), 0.24) !important; }
+
+.placeholder\:text-white\/30::placeholder { color: rgba(var(--tint), 0.38) !important; }
+
+.border-white\/20 { border-color: rgba(var(--tint), 0.14) !important; }
+.border-white\/15 { border-color: rgba(var(--tint), 0.12) !important; }
+.border-white\/10 { border-color: rgba(var(--tint), 0.09) !important; }
+
+.bg-white\/10 { background-color: rgba(var(--tint), 0.08) !important; }
+.bg-white\/8  { background-color: rgba(var(--tint), 0.06) !important; }
+.bg-white\/5  { background-color: rgba(var(--tint), 0.04) !important; }
+
+.hover\:bg-white\/10:hover { background-color: rgba(var(--tint), 0.08) !important; }
+.hover\:bg-white\/5:hover  { background-color: rgba(var(--tint), 0.04) !important; }
+.hover\:text-white:hover   { color: rgb(var(--tint)) !important; }
+.group:hover .group-hover\:text-white\/50 { color: rgba(var(--tint), 0.50) !important; }
+
+/* "black" overlays — stay subtle in light mode */
+.bg-black\/30 { background-color: rgba(var(--tint-strong), 0.05) !important; }
+.bg-black\/20 { background-color: rgba(var(--tint-strong), 0.03) !important; }
+
+/* ── Custom scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar        { width: 8px; height: 8px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  {
+  background: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+  background-clip: content-box;
+}
+
+/* ── Skeleton shimmer ─────────────────────────────────────── */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--skeleton-base);
+  border-radius: 12px;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--skeleton-sheen), transparent);
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* ── Phase 1 — Map realism ────────────────────────────────── */
+.map-hover-glow {
+  filter: drop-shadow(0 0 7px rgba(79, 70, 229, 0.65));
+}
+
+/* ── Phase 2 — Country page animations ───────────────────── */
+
+/* Accent tile: one-shot indigo ring pulse */
+@keyframes tile-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.50); }
+  60%  { box-shadow: 0 0 0 14px rgba(79, 70, 229, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+.tile-accent-pulse {
+  animation: tile-pulse 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s 1 forwards;
+}
+
+/* Data-present tile: top-border shimmer sweep */
+@keyframes border-glow {
+  0%   { opacity: 0; transform: scaleX(0); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+.tile-data-glow::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4F46E5, #0D9488);
+  transform-origin: left center;
+  animation: border-glow 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 forwards;
+  pointer-events: none;
+}
+
+/* Section header: left-bar accent sweep */
+@keyframes reveal-bar {
+  from { transform: scaleY(0); opacity: 0; }
+  to   { transform: scaleY(1); opacity: 1; }
+}
+.reveal-accent-bar {
+  position: relative;
+  padding-left: 14px;
+}
+.reveal-accent-bar::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #4F46E5, #0D9488);
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  animation: reveal-bar 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 forwards;
+}
+
+/* ── HUD Click Pulse Animation ───────────────────────────── */
+@keyframes hud-pulse {
+  0% {
+    r: 2px;
+    opacity: 0.9;
+    stroke-width: 2.5px;
+  }
+  100% {
+    r: 90px;
+    opacity: 0;
+    stroke-width: 1px;
+  }
+}
+.hud-pulse-ring {
+  fill: none;
+  stroke: rgba(99, 102, 241, 0.9);
+  pointer-events: none;
+  animation: hud-pulse 0.9s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* ── Country Silhouette & Glow path ──────────────────────── */
+.country-glow-path {
+  fill: rgba(99, 102, 241, 0.25);
+  stroke: rgba(99, 102, 241, 0.5);
+  stroke-width: 3.5px;
+  pointer-events: none;
+  will-change: opacity, transform;
+  transition: opacity 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
